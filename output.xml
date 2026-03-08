@@ -1,0 +1,468 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.4.2 (Python 3.13.2 on win32)" generated="2026-03-08T12:45:41.213857" rpa="false" schemaversion="5">
+<suite id="s1" name="Test Add&amp;Remove" source="D:\robot\login_tests\test_add&amp;remove.robot">
+<kw name="Open Browser To Login Page" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-03-08T12:45:41.480122" level="INFO">Opening browser 'chrome' to base url 'https://www.saucedemo.com/'.</msg>
+<arg>${URL}</arg>
+<arg>${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-03-08T12:45:41.479834" elapsed="10.297433"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-03-08T12:45:51.777562" elapsed="0.096196"/>
+</kw>
+<kw name="Set Selenium Speed" owner="SeleniumLibrary">
+<arg>${DELAY}</arg>
+<doc>Sets the delay that is waited after each Selenium command.</doc>
+<status status="PASS" start="2026-03-08T12:45:51.873999" elapsed="0.000453"/>
+</kw>
+<kw name="Login To Swag Labs">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-03-08T12:45:51.875814" level="INFO">Typing text 'standard_user' into text field 'id:user-name'.</msg>
+<arg>id:user-name</arg>
+<arg>${USERNAME}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-08T12:45:51.875338" elapsed="1.038202"/>
+</kw>
+<kw name="Input Password" owner="SeleniumLibrary">
+<msg time="2026-03-08T12:45:52.914282" level="INFO">Typing password into text field 'id:password'.</msg>
+<msg time="2026-03-08T12:45:53.554852" level="INFO">Temporally setting log level to: NONE</msg>
+<arg>id:password</arg>
+<arg>${PASSWORD}</arg>
+<doc>Types the given password into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-08T12:45:52.913874" elapsed="1.027368"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-03-08T12:45:53.942156" level="INFO">Clicking button 'id:login-button'.</msg>
+<arg>id:login-button</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-08T12:45:53.941694" elapsed="1.116438"/>
+</kw>
+<status status="PASS" start="2026-03-08T12:45:51.874919" elapsed="3.183491"/>
+</kw>
+<status status="PASS" start="2026-03-08T12:45:41.479031" elapsed="13.579677"/>
+</kw>
+<test id="s1-t1" name="Scenario: Add 1 item To Cart and Remove It" line="17">
+<kw name="Go To Products Page" type="SETUP">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-03-08T12:45:55.061821" level="INFO">Opening url 'https://www.saucedemo.com/inventory.html'</msg>
+<arg>https://www.saucedemo.com/inventory.html</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-03-08T12:45:55.061597" elapsed="1.207318"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>class:title</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-03-08T12:45:56.269121" elapsed="0.624018"/>
+</kw>
+<status status="PASS" start="2026-03-08T12:45:55.060968" elapsed="1.832331"/>
+</kw>
+<kw name="Add Item To Cart">
+<kw name="Convert To Lower Case" owner="String">
+<msg time="2026-03-08T12:45:56.894459" level="INFO">${item_id} = sauce labs backpack</msg>
+<var>${item_id}</var>
+<arg>${item_name}</arg>
+<doc>Converts string to lower case.</doc>
+<status status="PASS" start="2026-03-08T12:45:56.894222" elapsed="0.000278"/>
+</kw>
+<kw name="Replace String" owner="String">
+<msg time="2026-03-08T12:45:56.894895" level="INFO">${item_id} = sauce-labs-backpack</msg>
+<var>${item_id}</var>
+<arg>${item_id}</arg>
+<arg>${SPACE}</arg>
+<arg>-</arg>
+<doc>Replaces ``search_for`` in the given ``string`` with ``replace_with``.</doc>
+<status status="PASS" start="2026-03-08T12:45:56.894639" elapsed="0.000291"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-03-08T12:45:56.895304" level="INFO">Clicking button 'id=add-to-cart-sauce-labs-backpack'.</msg>
+<arg>id=add-to-cart-${item_id}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-08T12:45:56.895066" elapsed="1.594097"/>
+</kw>
+<arg>Sauce Labs Backpack</arg>
+<status status="PASS" start="2026-03-08T12:45:56.893867" elapsed="1.595434"/>
+</kw>
+<kw name="Verify Item Is In Cart">
+<if>
+<branch type="IF" condition="${expected_count} == 0">
+<kw name="Page Should Not Contain Element" owner="SeleniumLibrary">
+<arg>css=.shopping_cart_badge</arg>
+<doc>Verifies that element ``locator`` is not found on the current page.</doc>
+<status status="NOT RUN" start="2026-03-08T12:45:58.490374" elapsed="0.000038"/>
+</kw>
+<status status="NOT RUN" start="2026-03-08T12:45:58.490040" elapsed="0.000426"/>
+</branch>
+<branch type="ELSE">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<msg time="2026-03-08T12:46:04.185505" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-18.png"&gt;&lt;img src="selenium-screenshot-18.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-03-08T12:46:04.186103" level="FAIL">Element 'css=.shopping_cart_badge' not visible after 5 seconds.</msg>
+<arg>css=.shopping_cart_badge</arg>
+<arg>timeout=5s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="FAIL" start="2026-03-08T12:45:58.490636" elapsed="5.703368">Element 'css=.shopping_cart_badge' not visible after 5 seconds.</status>
+</kw>
+<kw name="Get Text" owner="SeleniumLibrary">
+<var>${cart_count}</var>
+<arg>css=.shopping_cart_badge</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-03-08T12:46:04.194687" elapsed="0.000114"/>
+</kw>
+<kw name="Should Be Equal As Numbers" owner="BuiltIn">
+<arg>${cart_count}</arg>
+<arg>${expected_count}</arg>
+<doc>Fails if objects are unequal after converting them to real numbers.</doc>
+<status status="NOT RUN" start="2026-03-08T12:46:04.195168" elapsed="0.000100"/>
+</kw>
+<status status="FAIL" start="2026-03-08T12:45:58.490519" elapsed="5.704947">Element 'css=.shopping_cart_badge' not visible after 5 seconds.</status>
+</branch>
+<status status="FAIL" start="2026-03-08T12:45:58.490008" elapsed="5.705603">Element 'css=.shopping_cart_badge' not visible after 5 seconds.</status>
+</if>
+<arg>1</arg>
+<status status="FAIL" start="2026-03-08T12:45:58.489751" elapsed="5.706206">Element 'css=.shopping_cart_badge' not visible after 5 seconds.</status>
+</kw>
+<kw name="Remove Item From Cart">
+<arg>Sauce Labs Backpack</arg>
+<status status="NOT RUN" start="2026-03-08T12:46:04.196871" elapsed="0.000111"/>
+</kw>
+<kw name="Verify Item Is In Cart">
+<arg>0</arg>
+<status status="NOT RUN" start="2026-03-08T12:46:04.198190" elapsed="0.000229"/>
+</kw>
+<status status="FAIL" start="2026-03-08T12:45:55.058930" elapsed="9.140362">Element 'css=.shopping_cart_badge' not visible after 5 seconds.</status>
+</test>
+<test id="s1-t2" name="Scenario: Add 2 items To Cart and Remove Both" line="23">
+<kw name="Go To Products Page" type="SETUP">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-03-08T12:46:04.205719" level="INFO">Opening url 'https://www.saucedemo.com/inventory.html'</msg>
+<arg>https://www.saucedemo.com/inventory.html</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-03-08T12:46:04.205454" elapsed="0.583902"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>class:title</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-03-08T12:46:04.789583" elapsed="0.620544"/>
+</kw>
+<status status="PASS" start="2026-03-08T12:46:04.204721" elapsed="1.205534"/>
+</kw>
+<kw name="Add Item To Cart">
+<kw name="Convert To Lower Case" owner="String">
+<msg time="2026-03-08T12:46:05.411129" level="INFO">${item_id} = sauce labs backpack</msg>
+<var>${item_id}</var>
+<arg>${item_name}</arg>
+<doc>Converts string to lower case.</doc>
+<status status="PASS" start="2026-03-08T12:46:05.410924" elapsed="0.000337"/>
+</kw>
+<kw name="Replace String" owner="String">
+<msg time="2026-03-08T12:46:05.411620" level="INFO">${item_id} = sauce-labs-backpack</msg>
+<var>${item_id}</var>
+<arg>${item_id}</arg>
+<arg>${SPACE}</arg>
+<arg>-</arg>
+<doc>Replaces ``search_for`` in the given ``string`` with ``replace_with``.</doc>
+<status status="PASS" start="2026-03-08T12:46:05.411390" elapsed="0.000263"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-03-08T12:46:05.411986" level="INFO">Clicking button 'id=add-to-cart-sauce-labs-backpack'.</msg>
+<arg>id=add-to-cart-${item_id}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-08T12:46:05.411774" elapsed="1.668078"/>
+</kw>
+<arg>Sauce Labs Backpack</arg>
+<status status="PASS" start="2026-03-08T12:46:05.410627" elapsed="1.669400"/>
+</kw>
+<kw name="Add Item To Cart">
+<kw name="Convert To Lower Case" owner="String">
+<msg time="2026-03-08T12:46:07.081366" level="INFO">${item_id} = sauce labs bike light</msg>
+<var>${item_id}</var>
+<arg>${item_name}</arg>
+<doc>Converts string to lower case.</doc>
+<status status="PASS" start="2026-03-08T12:46:07.081072" elapsed="0.000372"/>
+</kw>
+<kw name="Replace String" owner="String">
+<msg time="2026-03-08T12:46:07.081976" level="INFO">${item_id} = sauce-labs-bike-light</msg>
+<var>${item_id}</var>
+<arg>${item_id}</arg>
+<arg>${SPACE}</arg>
+<arg>-</arg>
+<doc>Replaces ``search_for`` in the given ``string`` with ``replace_with``.</doc>
+<status status="PASS" start="2026-03-08T12:46:07.081650" elapsed="0.000372"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-03-08T12:46:07.082510" level="INFO">Clicking button 'id=add-to-cart-sauce-labs-bike-light'.</msg>
+<arg>id=add-to-cart-${item_id}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-08T12:46:07.082197" elapsed="1.591503"/>
+</kw>
+<arg>Sauce Labs Bike Light</arg>
+<status status="PASS" start="2026-03-08T12:46:07.080631" elapsed="1.593323"/>
+</kw>
+<kw name="Verify Item Is In Cart">
+<if>
+<branch type="IF" condition="${expected_count} == 0">
+<kw name="Page Should Not Contain Element" owner="SeleniumLibrary">
+<arg>css=.shopping_cart_badge</arg>
+<doc>Verifies that element ``locator`` is not found on the current page.</doc>
+<status status="NOT RUN" start="2026-03-08T12:46:08.675908" elapsed="0.000076"/>
+</kw>
+<status status="NOT RUN" start="2026-03-08T12:46:08.675456" elapsed="0.000643"/>
+</branch>
+<branch type="ELSE">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<msg time="2026-03-08T12:46:14.265396" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-19.png"&gt;&lt;img src="selenium-screenshot-19.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-03-08T12:46:14.265820" level="FAIL">Element 'css=.shopping_cart_badge' not visible after 5 seconds.</msg>
+<arg>css=.shopping_cart_badge</arg>
+<arg>timeout=5s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="FAIL" start="2026-03-08T12:46:08.676511" elapsed="5.592764">Element 'css=.shopping_cart_badge' not visible after 5 seconds.</status>
+</kw>
+<kw name="Get Text" owner="SeleniumLibrary">
+<var>${cart_count}</var>
+<arg>css=.shopping_cart_badge</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-03-08T12:46:14.269589" elapsed="0.000067"/>
+</kw>
+<kw name="Should Be Equal As Numbers" owner="BuiltIn">
+<arg>${cart_count}</arg>
+<arg>${expected_count}</arg>
+<doc>Fails if objects are unequal after converting them to real numbers.</doc>
+<status status="NOT RUN" start="2026-03-08T12:46:14.269851" elapsed="0.000059"/>
+</kw>
+<status status="FAIL" start="2026-03-08T12:46:08.676211" elapsed="5.593821">Element 'css=.shopping_cart_badge' not visible after 5 seconds.</status>
+</branch>
+<status status="FAIL" start="2026-03-08T12:46:08.675401" elapsed="5.594823">Element 'css=.shopping_cart_badge' not visible after 5 seconds.</status>
+</if>
+<arg>2</arg>
+<status status="FAIL" start="2026-03-08T12:46:08.674870" elapsed="5.595617">Element 'css=.shopping_cart_badge' not visible after 5 seconds.</status>
+</kw>
+<kw name="Remove Item From Cart">
+<arg>Sauce Labs Backpack</arg>
+<status status="NOT RUN" start="2026-03-08T12:46:14.271215" elapsed="0.000103"/>
+</kw>
+<kw name="Remove Item From Cart">
+<arg>Sauce Labs Bike Light</arg>
+<status status="NOT RUN" start="2026-03-08T12:46:14.272029" elapsed="0.000099"/>
+</kw>
+<kw name="Verify Item Is In Cart">
+<arg>0</arg>
+<status status="NOT RUN" start="2026-03-08T12:46:14.272780" elapsed="0.000070"/>
+</kw>
+<status status="FAIL" start="2026-03-08T12:46:04.203147" elapsed="10.070232">Element 'css=.shopping_cart_badge' not visible after 5 seconds.</status>
+</test>
+<test id="s1-t3" name="Scenario: Add 2 items To Cart and Remove 1 Item" line="31">
+<kw name="Go To Products Page" type="SETUP">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-03-08T12:46:14.276679" level="INFO">Opening url 'https://www.saucedemo.com/inventory.html'</msg>
+<arg>https://www.saucedemo.com/inventory.html</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-03-08T12:46:14.276509" elapsed="0.397218"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>class:title</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-03-08T12:46:14.674302" elapsed="0.652850"/>
+</kw>
+<status status="PASS" start="2026-03-08T12:46:14.276114" elapsed="1.051200"/>
+</kw>
+<kw name="Add Item To Cart">
+<kw name="Convert To Lower Case" owner="String">
+<msg time="2026-03-08T12:46:15.328529" level="INFO">${item_id} = sauce labs backpack</msg>
+<var>${item_id}</var>
+<arg>${item_name}</arg>
+<doc>Converts string to lower case.</doc>
+<status status="PASS" start="2026-03-08T12:46:15.328181" elapsed="0.000392"/>
+</kw>
+<kw name="Replace String" owner="String">
+<msg time="2026-03-08T12:46:15.328967" level="INFO">${item_id} = sauce-labs-backpack</msg>
+<var>${item_id}</var>
+<arg>${item_id}</arg>
+<arg>${SPACE}</arg>
+<arg>-</arg>
+<doc>Replaces ``search_for`` in the given ``string`` with ``replace_with``.</doc>
+<status status="PASS" start="2026-03-08T12:46:15.328719" elapsed="0.000289"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-03-08T12:46:15.329362" level="INFO">Clicking button 'id=add-to-cart-sauce-labs-backpack'.</msg>
+<arg>id=add-to-cart-${item_id}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-08T12:46:15.329144" elapsed="1.643739"/>
+</kw>
+<arg>Sauce Labs Backpack</arg>
+<status status="PASS" start="2026-03-08T12:46:15.327779" elapsed="1.645366"/>
+</kw>
+<kw name="Add Item To Cart">
+<kw name="Convert To Lower Case" owner="String">
+<msg time="2026-03-08T12:46:16.975287" level="INFO">${item_id} = sauce labs bike light</msg>
+<var>${item_id}</var>
+<arg>${item_name}</arg>
+<doc>Converts string to lower case.</doc>
+<status status="PASS" start="2026-03-08T12:46:16.974773" elapsed="0.000600"/>
+</kw>
+<kw name="Replace String" owner="String">
+<msg time="2026-03-08T12:46:16.976487" level="INFO">${item_id} = sauce-labs-bike-light</msg>
+<var>${item_id}</var>
+<arg>${item_id}</arg>
+<arg>${SPACE}</arg>
+<arg>-</arg>
+<doc>Replaces ``search_for`` in the given ``string`` with ``replace_with``.</doc>
+<status status="PASS" start="2026-03-08T12:46:16.975670" elapsed="0.000903"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-03-08T12:46:16.977428" level="INFO">Clicking button 'id=add-to-cart-sauce-labs-bike-light'.</msg>
+<arg>id=add-to-cart-${item_id}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-08T12:46:16.976910" elapsed="1.614922"/>
+</kw>
+<arg>Sauce Labs Bike Light</arg>
+<status status="PASS" start="2026-03-08T12:46:16.973918" elapsed="1.618046"/>
+</kw>
+<kw name="Verify Item Is In Cart">
+<if>
+<branch type="IF" condition="${expected_count} == 0">
+<kw name="Page Should Not Contain Element" owner="SeleniumLibrary">
+<arg>css=.shopping_cart_badge</arg>
+<doc>Verifies that element ``locator`` is not found on the current page.</doc>
+<status status="NOT RUN" start="2026-03-08T12:46:18.593007" elapsed="0.000035"/>
+</kw>
+<status status="NOT RUN" start="2026-03-08T12:46:18.592795" elapsed="0.000296"/>
+</branch>
+<branch type="ELSE">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>css=.shopping_cart_badge</arg>
+<arg>timeout=5s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-03-08T12:46:18.593235" elapsed="0.618575"/>
+</kw>
+<kw name="Get Text" owner="SeleniumLibrary">
+<msg time="2026-03-08T12:46:19.837686" level="INFO">${cart_count} = 2</msg>
+<var>${cart_count}</var>
+<arg>css=.shopping_cart_badge</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-08T12:46:19.212017" elapsed="0.625742"/>
+</kw>
+<kw name="Should Be Equal As Numbers" owner="BuiltIn">
+<arg>${cart_count}</arg>
+<arg>${expected_count}</arg>
+<doc>Fails if objects are unequal after converting them to real numbers.</doc>
+<status status="PASS" start="2026-03-08T12:46:19.837988" elapsed="0.000409"/>
+</kw>
+<status status="PASS" start="2026-03-08T12:46:18.593137" elapsed="1.245322"/>
+</branch>
+<status status="PASS" start="2026-03-08T12:46:18.592768" elapsed="1.245758"/>
+</if>
+<arg>2</arg>
+<status status="PASS" start="2026-03-08T12:46:18.592529" elapsed="1.246103"/>
+</kw>
+<kw name="Remove Item From Cart">
+<kw name="Convert To Lower Case" owner="String">
+<msg time="2026-03-08T12:46:19.839490" level="INFO">${item_id} = sauce labs backpack</msg>
+<var>${item_id}</var>
+<arg>${item_name}</arg>
+<doc>Converts string to lower case.</doc>
+<status status="PASS" start="2026-03-08T12:46:19.839294" elapsed="0.000229"/>
+</kw>
+<kw name="Replace String" owner="String">
+<msg time="2026-03-08T12:46:19.839869" level="INFO">${item_id} = sauce-labs-backpack</msg>
+<var>${item_id}</var>
+<arg>${item_id}</arg>
+<arg>${SPACE}</arg>
+<arg>-</arg>
+<doc>Replaces ``search_for`` in the given ``string`` with ``replace_with``.</doc>
+<status status="PASS" start="2026-03-08T12:46:19.839644" elapsed="0.000257"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-03-08T12:46:19.840219" level="INFO">Clicking button 'id=remove-sauce-labs-backpack'.</msg>
+<arg>id=remove-${item_id}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-08T12:46:19.840020" elapsed="1.581480"/>
+</kw>
+<arg>Sauce Labs Backpack</arg>
+<status status="PASS" start="2026-03-08T12:46:19.839020" elapsed="1.582950"/>
+</kw>
+<kw name="Remove Item From Cart">
+<kw name="Convert To Lower Case" owner="String">
+<msg time="2026-03-08T12:46:21.425359" level="INFO">${item_id} = sauce labs bike light</msg>
+<var>${item_id}</var>
+<arg>${item_name}</arg>
+<doc>Converts string to lower case.</doc>
+<status status="PASS" start="2026-03-08T12:46:21.424513" elapsed="0.000996"/>
+</kw>
+<kw name="Replace String" owner="String">
+<msg time="2026-03-08T12:46:21.427151" level="INFO">${item_id} = sauce-labs-bike-light</msg>
+<var>${item_id}</var>
+<arg>${item_id}</arg>
+<arg>${SPACE}</arg>
+<arg>-</arg>
+<doc>Replaces ``search_for`` in the given ``string`` with ``replace_with``.</doc>
+<status status="PASS" start="2026-03-08T12:46:21.426027" elapsed="0.001289"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-03-08T12:46:21.428721" level="INFO">Clicking button 'id=remove-sauce-labs-bike-light'.</msg>
+<arg>id=remove-${item_id}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-08T12:46:21.427845" elapsed="1.597680"/>
+</kw>
+<arg>Sauce Labs Bike Light</arg>
+<status status="PASS" start="2026-03-08T12:46:21.423351" elapsed="1.602422"/>
+</kw>
+<kw name="Verify Item Is In Cart">
+<if>
+<branch type="IF" condition="${expected_count} == 0">
+<kw name="Page Should Not Contain Element" owner="SeleniumLibrary">
+<msg time="2026-03-08T12:46:23.341844" level="INFO">Current page does not contain element 'css=.shopping_cart_badge'.</msg>
+<arg>css=.shopping_cart_badge</arg>
+<doc>Verifies that element ``locator`` is not found on the current page.</doc>
+<status status="PASS" start="2026-03-08T12:46:23.027662" elapsed="0.314326"/>
+</kw>
+<status status="PASS" start="2026-03-08T12:46:23.027216" elapsed="0.314872"/>
+</branch>
+<branch type="ELSE">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>css=.shopping_cart_badge</arg>
+<arg>timeout=5s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="NOT RUN" start="2026-03-08T12:46:23.342362" elapsed="0.000049"/>
+</kw>
+<kw name="Get Text" owner="SeleniumLibrary">
+<var>${cart_count}</var>
+<arg>css=.shopping_cart_badge</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-03-08T12:46:23.342587" elapsed="0.000050"/>
+</kw>
+<kw name="Should Be Equal As Numbers" owner="BuiltIn">
+<arg>${cart_count}</arg>
+<arg>${expected_count}</arg>
+<doc>Fails if objects are unequal after converting them to real numbers.</doc>
+<status status="NOT RUN" start="2026-03-08T12:46:23.342800" elapsed="0.000043"/>
+</kw>
+<status status="NOT RUN" start="2026-03-08T12:46:23.342164" elapsed="0.000741"/>
+</branch>
+<status status="PASS" start="2026-03-08T12:46:23.027165" elapsed="0.315797"/>
+</if>
+<arg>0</arg>
+<status status="PASS" start="2026-03-08T12:46:23.026670" elapsed="0.316375"/>
+</kw>
+<status status="PASS" start="2026-03-08T12:46:14.275039" elapsed="9.068443"/>
+</test>
+<kw name="Close Browser" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-03-08T12:46:23.345009" elapsed="2.862879"/>
+</kw>
+<status status="FAIL" start="2026-03-08T12:45:41.215823" elapsed="44.992198"/>
+</suite>
+<statistics>
+<total>
+<stat pass="1" fail="2" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Test Add&amp;Remove" id="s1" pass="1" fail="2" skip="0">Test Add&amp;Remove</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>
